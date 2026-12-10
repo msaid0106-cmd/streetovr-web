@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>StreetOVR — Sahada kanıtla. Kartın, videon, puanın.</title>
+<meta name="description" content="StreetOVR: maç arkadaşların seni puanlar, FIFA tarzı oyuncu kartın oluşur. 6 saniyelik yetenek videonu yükle, herkes şutunu, hızını, çalımını puanlasın.">
+<meta name="theme-color" content="#060a12">
+<link rel="canonical" href="https://streetovr.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="StreetOVR">
+<meta property="og:title" content="StreetOVR — Sahada kanıtla.">
+<meta property="og:description" content="Oyuncu kartın, yetenek videoların ve gerçek maç puanların tek yerde.">
+<meta property="og:url" content="https://streetovr.com/">
+<meta property="og:image" content="https://streetovr.com/assets/icon.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/config.js"></script>
+<script src="/assets/site.js" defer></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MobileApplication","name":"StreetOVR","operatingSystem":"Android, iOS","applicationCategory":"SportsApplication","url":"https://streetovr.com/","installUrl":"https://play.google.com/store/apps/details?id=com.streetovr.app","offers":{"@type":"Offer","price":"0","priceCurrency":"TRY"}}
+</script>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><div class="bg__beam bg__beam--l"></div><div class="bg__beam bg__beam--r"></div><div class="bg__pitch"></div><div class="bg__grain"></div></div>
+<div class="spot" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="logo" href="/">STREET<b>OVR</b></a>
+  <nav class="nav__links">
+    <a href="#nasil">Nasıl çalışır</a>
+    <a href="#videolar">Videolar</a>
+    <a href="#ozellikler">Özellikler</a>
+    <a href="#oyuncular">Oyuncular</a>
+  </nav>
+  <a class="btn btn--gold btn--sm" data-play target="_blank" rel="noopener">Uygulamayı indir</a>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div>
+        <span class="eyebrow">Yeni · Yetenek videoları</span>
+        <h1>
+          <span class="line"><span>Sahada</span></span>
+          <span class="line"><span><span class="gold-text">kanıtla.</span></span></span>
+        </h1>
+        <p class="lead">Maç arkadaşların seni puanlar, FIFA tarzı oyuncu kartın oluşur. Şimdi 6 saniyelik bir video yükle: herkes şutunu, hızını, çalımını izlesin ve puanlasın.</p>
+        <div class="hero__cta">
+          <a class="btn btn--gold" data-play target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 1.8 13.4 12l-9.8 10.2c-.4-.2-.6-.7-.6-1.2V3c0-.5.2-1 .6-1.2Zm11 11.4 2.6 2.7-11.4 6.5 8.8-9.2Zm3.9-3.9 3 1.7c.9.5.9 1.8 0 2.3l-3 1.7-2.9-2.9 2.9-2.8ZM5.8 1.6l11.4 6.5-2.6 2.7-8.8-9.2Z"/></svg>
+            Google Play'den indir
+          </a>
+          <a class="btn btn--glass" href="#videolar">Videoları izle ↓</a>
+        </div>
+        <div class="hero__meta">
+          <div><strong id="say-oyuncu">—</strong>oyuncu</div>
+          <div><strong id="say-video">—</strong>yetenek videosu</div>
+          <div><strong id="say-puan">—</strong>verilen puan</div>
+        </div>
+      </div>
+      <div class="hero__stage" aria-hidden="true">
+        <div class="hero__ring"></div><div class="hero__ring hero__ring--2"></div>
+        <div class="hero__halo"></div>
+        <div id="hero-kart"></div>
+        <div class="float-chip float-chip--1">🎬 Şut videosu <b>91</b></div>
+        <div class="float-chip float-chip--2">⭐ <b>+24</b> yeni oy</div>
+        <div class="float-chip float-chip--3">🏆 Maçın Adamı</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+      <span class="ticker__item"><i></i>Şut gücü</span><span class="ticker__item"><i></i>Çalım</span><span class="ticker__item"><i></i>Hız</span><span class="ticker__item"><i></i>Pas</span><span class="ticker__item"><i></i>Kurtarış</span><span class="ticker__item"><i></i>Defans</span><span class="ticker__item"><i></i>Halısaha</span><span class="ticker__item"><i></i>Sokak maçı</span>
+      <span class="ticker__item"><i></i>Şut gücü</span><span class="ticker__item"><i></i>Çalım</span><span class="ticker__item"><i></i>Hız</span><span class="ticker__item"><i></i>Pas</span><span class="ticker__item"><i></i>Kurtarış</span><span class="ticker__item"><i></i>Defans</span><span class="ticker__item"><i></i>Halısaha</span><span class="ticker__item"><i></i>Sokak maçı</span>
+    </div>
+  </div>
+
+  <!-- NASIL ÇALIŞIR -->
+  <section id="nasil">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Nasıl çalışır</span>
+        <h2>Üç adımda<br><span class="gold-text">puanını al.</span></h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><span class="step__badge">🎬</span><h3>6 saniye çek</h3><p>Şutun, çalımın, kurtarışın… Telefonunla çek, hangi özelliğini gösterdiğini seç ve yükle. İlk videon ücretsiz.</p></div>
+        <div class="step reveal" style="--d:.1s"><span class="step__badge">⭐</span><h3>Herkes puanlasın</h3><p>Videon incelendikten sonra yayına girer. İzleyen oyuncular o özelliğini 1–99 arası puanlar.</p></div>
+        <div class="step reveal" style="--d:.2s"><span class="step__badge">🃏</span><h3>Kartın büyüsün</h3><p>Maçlardan gelen puanlar ve video puanların profilinde. Kartını paylaş, sıralamada yüksel.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ad-slot" data-ad="ana_1"></div>
+
+  <!-- VİDEO DUVARI -->
+  <section id="videolar">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Canlı vitrin</span>
+        <h2>Bu haftanın<br><span class="gold-text">en iyi anları.</span></h2>
+        <p class="lead">Oyuncuların yüklediği, onaylanmış yetenek videoları. Puanlamak için uygulamayı indir.</p>
+      </div>
+      <div class="vwall" id="vwall">
+        <div class="vcard skeleton"></div><div class="vcard skeleton"></div><div class="vcard skeleton"></div><div class="vcard skeleton"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÖZELLİKLER (BENTO) -->
+  <section id="ozellikler">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Her şey tek uygulamada</span>
+        <h2>Mahalle maçı,<br><span class="gold-text">profesyonel his.</span></h2>
+      </div>
+      <div class="bento">
+        <article class="tile tile--a reveal">
+          <span class="big-num gold-text">99</span>
+          <div class="tile__icon">🃏</div>
+          <h3>Gerçek oyuncu kartı</h3>
+          <p>Maçtan sonra takım arkadaşların hızını, şutunu, pasını puanlar. Kartın, gerçekten nasıl oynadığını gösterir. Bronz, gümüş, altın… ve Siyah kart.</p>
+        </article>
+        <article class="tile tile--b reveal" style="--d:.08s">
+          <div class="mini-rate">
+            <div class="mini-rate__row">Şut<span class="mini-rate__bar"><i style="--w:91%"></i></span><b>91</b></div>
+            <div class="mini-rate__row">Hız<span class="mini-rate__bar"><i style="--w:84%"></i></span><b>84</b></div>
+            <div class="mini-rate__row">Çalım<span class="mini-rate__bar"><i style="--w:78%"></i></span><b>78</b></div>
+            <div class="mini-rate__row">Pas<span class="mini-rate__bar"><i style="--w:73%"></i></span><b>73</b></div>
+          </div>
+          <h3>Video puanları</h3>
+          <p>Her video bir özellik için puanlanır. Profilinde özellik özellik görünür.</p>
+        </article>
+        <article class="tile tile--c reveal"><div class="tile__icon">⚽</div><h3>Maç kur</h3><p>Kadroyu kur, takımları dengeli dağıt, skoru ve golleri canlı tut.</p></article>
+        <article class="tile tile--d reveal" style="--d:.08s"><div class="tile__icon">🏆</div><h3>Sıralama</h3><p>Şehrinde, ligde, halısahada en iyiler kim? Liderlik tablosu söylüyor.</p></article>
+        <article class="tile tile--e reveal" style="--d:.16s"><div class="tile__icon">🛡️</div><h3>Takım & amblem</h3><p>Takımını kur, amblemini tasarla, arkadaşlarını davet et.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- EN İYİ OYUNCULAR -->
+  <section id="oyuncular">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Zirvedekiler</span>
+        <h2>En yüksek<br><span class="gold-text">reytingler.</span></h2>
+      </div>
+      <div class="shelf" id="shelf"></div>
+    </div>
+  </section>
+
+  <div class="ad-slot" data-ad="ana_2"></div>
+
+  <!-- KAPANIŞ -->
+  <section>
+    <div class="wrap">
+      <div class="cta-band reveal">
+        <div>
+          <h2>Kartın seni<br>bekliyor.</h2>
+          <p>Ücretsiz indir, ilk maçını kur, ilk videonu yükle. Gerisini arkadaşların halleder.</p>
+          <div class="hero__cta"><a class="btn btn--dark" data-play target="_blank" rel="noopener">Google Play'den indir</a><span class="btn" style="cursor:default;opacity:.7">App Store · yakında</span></div>
+        </div>
+        <div class="cta-band__ball" aria-hidden="true">⚽</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><a class="logo" href="/">STREET<b>OVR</b></a><p style="margin:12px 0 0">© <span id="yil"></span> StreetOVR · streetovr.app@gmail.com</p></div>
+      <div class="foot__links">
+        <a href="https://legal.streetovr.com/privacy-policy-tr.html">Gizlilik</a>
+        <a href="https://legal.streetovr.com/terms-of-service-tr.html">Kullanım koşulları</a>
+        <a href="https://legal.streetovr.com/hesap-silme.html">Hesap silme</a>
+        <a href="https://legal.streetovr.com/privacy-policy-en.html">Privacy (EN)</a>
+      </div>
+    </div>
+    <div class="foot__mega" aria-hidden="true">STREET<b>OVR</b></div>
+  </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  // Hero kartı: örnek oyuncu (gerçek veri değil — vitrin gelince en iyi oyuncu olur).
+  const ornek = { isim: 'Senin Adın', mevki: 'ST', ovr: 88, kart_tasarimi: 'klasik',
+    stats: { hiz: 90, sut: 91, pas: 82, dribling: 87, defans: 41, fizik: 79 } };
+  document.getElementById('hero-kart').innerHTML = SO.kartHtml(ornek, 'pcard--lg');
+  SO.kartEgimi();
+
+  try {
+    const v = await SO.rpc('web_vitrin');
+    SO.sayac(document.getElementById('say-oyuncu'), v.sayilar?.oyuncu ?? 0);
+    SO.sayac(document.getElementById('say-video'), v.sayilar?.video ?? 0);
+    SO.sayac(document.getElementById('say-puan'), v.sayilar?.puan ?? 0);
+
+    const duvar = document.getElementById('vwall');
+    if (v.videolar?.length) {
+      duvar.innerHTML = v.videolar.map(SO.videoKartHtml).join('');
+      SO.videoDuvari(duvar);
+    } else {
+      duvar.innerHTML = `<div class="empty-state"><span class="emoji">🎬</span><b>İlk videolar yolda.</b><br>İlk yükleyen sen ol — vitrine çıkan ilk oyuncu sen olursun.</div>`;
+    }
+    SO.belirmeler(duvar);
+
+    const raf = document.getElementById('shelf');
+    if (v.oyuncular?.length) {
+      raf.innerHTML = v.oyuncular.map((o) => `<a href="${SO.profilUrl(o.kod)}" aria-label="${SO.esc(o.isim)}">${SO.kartHtml(o, 'pcard--sm')}</a>`).join('');
+    } else {
+      raf.closest('section').style.display = 'none';
+    }
+  } catch (e) {
+    console.warn(e);
+    document.getElementById('vwall').innerHTML = `<div class="empty-state"><span class="emoji">⚽</span>Vitrin şu an yüklenemedi. Biraz sonra tekrar dene.</div>`;
+    document.getElementById('shelf').closest('section').style.display = 'none';
+  }
+});
+</script>
+</body>
+</html>

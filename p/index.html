@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Oyuncu profili — StreetOVR</title>
+<meta name="description" content="StreetOVR oyuncu kartı, maç istatistikleri ve yetenek videoları.">
+<meta name="theme-color" content="#060a12">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="StreetOVR">
+<meta property="og:title" content="StreetOVR oyuncu kartı">
+<meta property="og:description" content="Kartını, maç istatistiklerini ve yetenek videolarını gör.">
+<meta property="og:image" content="https://streetovr.com/assets/icon.png">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/config.js"></script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><div class="bg__beam bg__beam--l"></div><div class="bg__beam bg__beam--r"></div><div class="bg__pitch"></div><div class="bg__grain"></div></div>
+<div class="spot" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="logo" href="/">STREET<b>OVR</b></a>
+  <nav class="nav__links"><a href="/#videolar">Videolar</a><a href="/#oyuncular">Oyuncular</a></nav>
+  <a class="btn btn--gold btn--sm" data-play target="_blank" rel="noopener">Uygulamayı indir</a>
+</header>
+
+<main id="icerik">
+  <section class="prof">
+    <div class="wrap prof__grid">
+      <div class="prof__stage"><div class="skeleton" style="width:300px;aspect-ratio:52/74"></div></div>
+      <div><div class="skeleton" style="height:90px;margin-bottom:16px"></div><div class="skeleton" style="height:40px;width:60%"></div></div>
+    </div>
+  </section>
+</main>
+
+<div class="ad-slot" data-ad="profil"></div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><a class="logo" href="/">STREET<b>OVR</b></a><p style="margin:12px 0 0">© <span id="yil"></span> StreetOVR</p></div>
+      <div class="foot__links">
+        <a href="https://legal.streetovr.com/privacy-policy-tr.html">Gizlilik</a>
+        <a href="https://legal.streetovr.com/terms-of-service-tr.html">Kullanım koşulları</a>
+        <a href="https://legal.streetovr.com/hesap-silme.html">Hesap silme</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  const kok = document.getElementById('icerik');
+  const kod = new URLSearchParams(location.search).get('k') || '';
+  const bulunamadi = () => {
+    kok.innerHTML = `<section class="notfound"><div><span class="eyebrow">Profil</span><h1>Bu profil<br><span class="gold-text">görünmüyor.</span></h1><p class="lead" style="margin:0 auto 30px">Profil gizli olabilir ya da bağlantı hatalı. Oyuncuyu uygulamada arayabilirsin.</p><div class="hero__cta" style="justify-content:center"><a class="btn btn--gold" href="${SO.PLAY_URL}" target="_blank" rel="noopener">Uygulamayı indir</a><a class="btn btn--glass" href="/">Ana sayfa</a></div></div></section>`;
+  };
+  if (!/^[A-Za-z0-9]{3,16}$/.test(kod)) return bulunamadi();
+
+  let p;
+  try { p = await SO.rpc('web_profil', { p_kod: kod }); } catch (e) { console.warn(e); }
+  if (!p) return bulunamadi();
+
+  const e = SO.esc;
+  document.title = `${p.isim} · ${p.ovr ?? '–'} OVR — StreetOVR`;
+
+  // Tek video puanı (özellik özellik değil) — kartta da aynı sayı.
+  const ozet = p.video_puani != null
+    ? `<div><strong>🎬 ${p.video_puani}</strong><span>Video puanı</span><small>${p.video_oy} oy</small></div>`
+    : '';
+
+  const chip = (etiket, deger) => (deger == null || deger === '' ? '' : `<span class="chip">${etiket} <b>${e(deger)}</b></span>`);
+  const ayak = { sag: 'Sağ', sol: 'Sol', ikisi: 'İki ayak' }[p.ayak] || p.ayak;
+
+  kok.innerHTML = `
+  <section class="prof">
+    <div class="wrap prof__grid">
+      <div class="prof__stage">
+        <div class="hero__ring"></div><div class="hero__halo"></div>
+        ${SO.kartHtml(p, 'pcard--lg')}
+      </div>
+      <div class="prof__info">
+        <span class="eyebrow">${p.dogrulanmis ? 'Doğrulanmış oyuncu' : 'StreetOVR oyuncusu'}</span>
+        <h1>${e(p.isim)}</h1>
+        <div class="chips">
+          ${chip('Mevki', p.mevki)}${chip('Şehir', p.sehir)}${chip('Yaş', p.yas)}${chip('Ayak', ayak)}${chip('Boy', p.boy ? p.boy + ' cm' : null)}${chip('Takım', p.takim)}
+        </div>
+        <div class="kpis">
+          <div class="kpi"><strong>${p.toplam_mac}</strong><span>Maç</span></div>
+          <div class="kpi"><strong>${p.toplam_gol}</strong><span>Gol</span></div>
+          <div class="kpi"><strong>${p.toplam_asist}</strong><span>Asist</span></div>
+          <div class="kpi"><strong>${p.mac_adami}</strong><span>Maçın adamı</span></div>
+        </div>
+        <div class="prof__actions">
+          <a class="btn btn--gold" href="${SO.PLAY_URL}" target="_blank" rel="noopener">Uygulamada puanla</a>
+          <button class="btn btn--glass" id="paylas">Profili paylaş ↗</button>
+        </div>
+        <p style="color:var(--ink-3);font-size:13px;margin-top:18px">${p.degerlendiren} oyuncu tarafından maçlarda puanlandı.</p>
+      </div>
+    </div>
+  </section>
+  <section style="padding-top:40px">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Yetenek videoları</span>
+        <h2>${p.videolar.length ? `${p.videolar.length} video,<br><span class="gold-text">sahadan.</span>` : `Henüz<br><span class="gold-text">video yok.</span>`}</h2>
+      </div>
+      ${ozet ? `<div class="vscore reveal">${ozet}</div>` : ''}
+      <div class="vwall" id="vwall">
+        ${p.videolar.length
+          ? p.videolar.map((v) => SO.videoKartHtml({ ...v, isim: null })).join('')
+          : `<div class="empty-state"><span class="emoji">🎬</span>${e(p.isim)} henüz video yüklemedi.</div>`}
+      </div>
+    </div>
+  </section>`;
+
+  SO.kartEgimi(kok);
+  SO.belirmeler(kok);
+  SO.videoDuvari(kok);
+  document.getElementById('paylas').addEventListener('click', async () => {
+    const veri = { title: `${p.isim} — StreetOVR`, text: `${p.isim} · ${p.ovr ?? '–'} OVR`, url: location.href };
+    if (navigator.share) { try { await navigator.share(veri); } catch {} }
+    else { await navigator.clipboard?.writeText(location.href); document.getElementById('paylas').textContent = 'Bağlantı kopyalandı ✓'; }
+  });
+});
+</script>
+</body>
+</html>
