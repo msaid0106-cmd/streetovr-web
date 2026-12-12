@@ -176,10 +176,8 @@ function sayac(el, hedef) {
    çizilmez; AdSense onayı gelince "Otomatik reklamlar" da kendiliğinden yerleşir. */
 function reklamlar() {
   if (!CFG.adsenseClient) return;
-  const s = document.createElement('script');
-  s.async = true; s.crossOrigin = 'anonymous';
-  s.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${CFG.adsenseClient}`;
-  document.head.appendChild(s);
+  // adsbygoogle.js artık HTML <head>'de statik (AdSense site doğrulaması
+  // statik etiketi arıyor, 2026-12-12). Burada yalnızca birimler yerleşir.
   document.querySelectorAll('[data-ad]').forEach((alan) => {
     const slot = CFG.adsenseSlots?.[alan.dataset.ad];
     if (!slot) return;
