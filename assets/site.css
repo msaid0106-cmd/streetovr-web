@@ -352,6 +352,8 @@ h2 { font-size: clamp(40px, 6vw, 84px); font-weight: 700; }
 /* ------------------------------------------------------------------ */
 .ad-slot { margin: 40px auto; width: min(970px, 100% - 40px); min-height: 0; text-align: center; }
 .ad-slot:empty { display: none; }
+/* Reklam gelmezse (onay öncesi, dolum yok) "Reklam" etiketi boşta kalmasın. */
+.ad-slot:has(ins[data-ad-status="unfilled"]) { display: none; }
 .ad-slot__label { display: block; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 6px; }
 
 /* ------------------------------------------------------------------ */

@@ -172,8 +172,8 @@ function sayac(el, hedef) {
 }
 
 /* ---------- Reklam (Google AdSense) ----------
-   Yayıncı kimliği config'te. Birim (slot) kimliği girilmemişse alan hiç
-   çizilmez; AdSense onayı gelince "Otomatik reklamlar" da kendiliğinden yerleşir. */
+   Yayıncı kimliği ve birim (slot) kimlikleri config'te. Kimliği boş alan hiç
+   çizilmez; reklam dolmazsa alan CSS ile gizlenir (data-ad-status="unfilled"). */
 function reklamlar() {
   if (!CFG.adsenseClient) return;
   // adsbygoogle.js artık HTML <head>'de statik (AdSense site doğrulaması
