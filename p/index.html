@@ -20,7 +20,6 @@
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/config.js"></script>
 <script src="/assets/site.js" defer></script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5045118237781853" crossorigin="anonymous"></script>
 </head>
 <body>
 <div class="bg" aria-hidden="true"><div class="bg__beam bg__beam--l"></div><div class="bg__beam bg__beam--r"></div><div class="bg__pitch"></div><div class="bg__grain"></div></div>
@@ -28,7 +27,7 @@
 
 <header class="nav">
   <a class="logo" href="/">STREET<b>OVR</b></a>
-  <nav class="nav__links"><a href="/#videolar">Videolar</a><a href="/#oyuncular">Oyuncular</a></nav>
+  <nav class="nav__links"><a href="/rehber/">Rehber</a><a href="/#videolar">Videolar</a><a href="/#oyuncular">Oyuncular</a><a href="/sss/">SSS</a></nav>
   <a class="btn btn--gold btn--sm" data-play target="_blank" rel="noopener">Uygulamayı indir</a>
 </header>
 
@@ -41,17 +40,26 @@
   </section>
 </main>
 
-<div class="ad-slot" data-ad="profil"></div>
-
 <footer>
   <div class="wrap">
     <div class="foot">
       <div><a class="logo" href="/">STREET<b>OVR</b></a><p style="margin:12px 0 0">© <span id="yil"></span> StreetOVR</p></div>
-      <div class="foot__links">
-        <a href="https://legal.streetovr.com/privacy-policy-tr.html">Gizlilik</a>
-        <a href="https://legal.streetovr.com/terms-of-service-tr.html">Kullanım koşulları</a>
-        <a href="https://legal.streetovr.com/hesap-silme.html">Hesap silme</a>
+      <!--uret:alt-->
+      <div class="foot__cols">
+        <nav class="foot__links" aria-label="Site">
+          <a href="/rehber/">Rehber</a>
+          <a href="/hakkimizda/">Hakkımızda</a>
+          <a href="/iletisim/">İletişim</a>
+          <a href="/sss/">SSS</a>
+        </nav>
+        <nav class="foot__links" aria-label="Yasal">
+          <a href="https://legal.streetovr.com/privacy-policy-tr.html">Gizlilik</a>
+          <a href="https://legal.streetovr.com/terms-of-service-tr.html">Kullanım koşulları</a>
+          <a href="https://legal.streetovr.com/hesap-silme.html">Hesap silme</a>
+          <a href="https://legal.streetovr.com/privacy-policy-en.html">Privacy (EN)</a>
+        </nav>
       </div>
+      <!--/uret:alt-->
     </div>
   </div>
 </footer>
@@ -61,6 +69,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   const kok = document.getElementById('icerik');
   const kod = new URLSearchParams(location.search).get('k') || '';
   const bulunamadi = () => {
+    // İçeriksiz ekran: dizine eklenmesin, reklam da yok (AdSense politikası).
+    const r = document.createElement('meta'); r.name = 'robots'; r.content = 'noindex'; document.head.appendChild(r);
     kok.innerHTML = `<section class="notfound"><div><span class="eyebrow">Profil</span><h1>Bu profil<br><span class="gold-text">görünmüyor.</span></h1><p class="lead" style="margin:0 auto 30px">Profil gizli olabilir ya da bağlantı hatalı. Oyuncuyu uygulamada arayabilirsin.</p><div class="hero__cta" style="justify-content:center"><a class="btn btn--gold" href="${SO.PLAY_URL}" target="_blank" rel="noopener">Uygulamayı indir</a><a class="btn btn--glass" href="/">Ana sayfa</a></div></div></section>`;
   };
   if (!/^[A-Za-z0-9]{3,16}$/.test(kod)) return bulunamadi();
@@ -120,11 +130,14 @@ document.addEventListener('DOMContentLoaded', async () => {
           : `<div class="empty-state"><span class="emoji">🎬</span>${e(p.isim)} henüz video yüklemedi.</div>`}
       </div>
     </div>
-  </section>`;
+  </section>
+  ${p.toplam_mac > 0 || p.videolar.length ? '<div class="ad-slot" data-ad="profil"></div>' : ''}`;
 
   SO.kartEgimi(kok);
   SO.belirmeler(kok);
   SO.videoDuvari(kok);
+  // Reklam yalnızca dolu bir profil çizildikten sonra (maçı ya da videosu olan).
+  SO.reklamlar(kok);
   document.getElementById('paylas').addEventListener('click', async () => {
     const veri = { title: `${p.isim} — StreetOVR`, text: `${p.isim} · ${p.ovr ?? '–'} OVR`, url: location.href };
     if (navigator.share) { try { await navigator.share(veri); } catch {} }

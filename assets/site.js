@@ -174,14 +174,26 @@ function sayac(el, hedef) {
 /* ---------- Reklam (Google AdSense) ----------
    Yayıncı kimliği ve birim (slot) kimlikleri config'te. Kimliği boş alan hiç
    çizilmez; reklam dolmazsa alan CSS ile gizlenir (data-ad-status="unfilled"). */
-function reklamlar() {
+function reklamlar(root = document) {
   if (!CFG.adsenseClient) return;
-  // adsbygoogle.js artık HTML <head>'de statik (AdSense site doğrulaması
-  // statik etiketi arıyor, 2026-12-12). Burada yalnızca birimler yerleşir.
-  document.querySelectorAll('[data-ad]').forEach((alan) => {
-    const slot = CFG.adsenseSlots?.[alan.dataset.ad];
-    if (!slot) return;
-    alan.innerHTML = `<span class="ad-slot__label">Reklam</span><ins class="adsbygoogle" style="display:block" data-ad-client="${CFG.adsenseClient}" data-ad-slot="${slot}" data-ad-format="auto" data-full-width-responsive="true"></ins>`;
+  // AdSense politikası (2026-12-21 reddi): içeriği olmayan ekranda (yükleniyor,
+  // "profil bulunamadı", gezinme sayfaları) reklam OLMAZ. Bu yüzden alanlar
+  // yalnızca ana sayfada, rehber yazılarında ve profil yüklendikten SONRA
+  // çizilir. adsbygoogle.js ana sayfa + yazılarda <head>'de statik (site
+  // doğrulaması statik etiketi arıyor); profil sayfasında yoksa burada eklenir.
+  const alanlar = [...root.querySelectorAll('[data-ad]:not([data-ad-ok])')]
+    .filter((alan) => CFG.adsenseSlots?.[alan.dataset.ad]);
+  if (!alanlar.length) return;
+  if (!document.querySelector('script[src*="adsbygoogle.js"]')) {
+    const s = document.createElement('script');
+    s.async = true;
+    s.crossOrigin = 'anonymous';
+    s.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${CFG.adsenseClient}`;
+    document.head.appendChild(s);
+  }
+  alanlar.forEach((alan) => {
+    alan.dataset.adOk = '1';
+    alan.innerHTML = `<span class="ad-slot__label">Reklam</span><ins class="adsbygoogle" style="display:block" data-ad-client="${CFG.adsenseClient}" data-ad-slot="${CFG.adsenseSlots[alan.dataset.ad]}" data-ad-format="auto" data-full-width-responsive="true"></ins>`;
     (window.adsbygoogle = window.adsbygoogle || []).push({});
   });
 }
@@ -213,5 +225,5 @@ function genel() {
   reklamlar();
 }
 
-window.SO = { rpc, kartHtml, videoKartHtml, videoDuvari, videoAc, kartEgimi, belirmeler, sayac, esc, profilUrl, OZELLIK_AD, PLAY_URL, guvenliFoto, basHarf };
+window.SO = { rpc, kartHtml, videoKartHtml, videoDuvari, videoAc, kartEgimi, belirmeler, sayac, esc, profilUrl, OZELLIK_AD, PLAY_URL, guvenliFoto, basHarf, reklamlar };
 document.addEventListener('DOMContentLoaded', genel);

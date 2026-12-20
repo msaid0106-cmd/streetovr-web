@@ -9,5 +9,11 @@ window.STREETOVR_CONFIG = {
   adsenseClient: 'ca-pub-5045118237781853',
   // AdSense > Reklamlar > Reklam birimine göre: streetovr_ana_1 / _ana_2 / _profil
   // (görüntülü, esnek boyut). Boş kalan alan sayfada hiç çizilmez.
-  adsenseSlots: { ana_1: '8645580966', ana_2: '3217673663', profil: '8797303406' },
+  // Rehber yazıları (2026-12-21) şimdilik ana sayfa birimlerini paylaşır:
+  // yazi = yazının ortası (ana_1 birimi), yazi_son = yazının sonu (ana_2 birimi).
+  // İstenirse AdSense'te ayrı birim açılıp kimlikleri buraya yazılır.
+  adsenseSlots: {
+    ana_1: '8645580966', ana_2: '3217673663', profil: '8797303406',
+    yazi: '8645580966', yazi_son: '3217673663',
+  },
 };
