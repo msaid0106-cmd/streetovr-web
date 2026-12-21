@@ -80,15 +80,26 @@ function avatarHtml(v) {
   return foto ? `<img src="${esc(foto)}" alt="" loading="lazy">` : `<span class="avatar">${basHarf(v.isim)}</span>`;
 }
 
-/** Video kartı (duvar). v: {dosya_yolu, ozellik, skor/ortalama, oy_sayisi, isim, foto_url, mevki, kod} */
+/** Videonun etiketi: özellik adı ya da (0097) skill adı. */
+function videoEtiketi(v) {
+  return v.skill_ad ? `🎬 ${v.skill_ad}` : OZELLIK_AD[v.ozellik] || v.ozellik || '';
+}
+
+/** Skor yazısı: skill videosu 10 üzerinden (7.4), özellik videosu 99 üzerinden (78). */
+function skorYazisi(skor, olcek) {
+  if (skor == null) return '';
+  return Number(olcek) === 10 ? Number(skor).toFixed(1) : String(Math.round(skor));
+}
+
+/** Video kartı (duvar). v: {dosya_yolu, ozellik, skill_ad, olcek, skor/ortalama, oy_sayisi, isim, foto_url, mevki, kod} */
 function videoKartHtml(v) {
-  const skor = v.skor ?? v.ortalama;
+  const skor = skorYazisi(v.skor ?? v.ortalama, v.olcek);
   return `
-  <article class="vcard reveal" data-video="${esc(v.dosya_yolu)}" data-kod="${esc(v.kod || '')}" data-ozellik="${esc(v.ozellik)}" data-isim="${esc(v.isim || '')}" data-skor="${skor != null ? Math.round(skor) : ''}" data-oy="${v.oy_sayisi || 0}">
+  <article class="vcard reveal" data-video="${esc(v.dosya_yolu)}" data-kod="${esc(v.kod || '')}" data-etiket="${esc(videoEtiketi(v))}" data-isim="${esc(v.isim || '')}" data-skor="${esc(skor)}" data-oy="${v.oy_sayisi || 0}">
     <video muted loop playsinline preload="metadata" src="${esc(videoUrl(v.dosya_yolu))}#t=0.1"></video>
     <div class="vcard__shade"></div>
-    <span class="vcard__skill">${esc(OZELLIK_AD[v.ozellik] || v.ozellik)}</span>
-    <div class="vcard__score">${skor != null ? Math.round(skor) : '—'}<small>${v.oy_sayisi ? `${v.oy_sayisi} oy` : 'yeni'}</small></div>
+    <span class="vcard__skill">${esc(videoEtiketi(v))}</span>
+    <div class="vcard__score">${skor || '—'}<small>${v.oy_sayisi ? `${v.oy_sayisi} oy` : 'yeni'}</small></div>
     ${v.isim ? `<div class="vcard__who">${avatarHtml(v)}<div><b>${esc(v.isim)}</b><span>${esc(v.mevki || '')}</span></div></div>` : ''}
     <div class="vcard__play">▶</div>
   </article>`;
@@ -152,7 +163,7 @@ function videoAc(d) {
   v.play().catch(() => {});
   m.querySelector('.modal__info').innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
-      <div><span class="eyebrow">${esc(OZELLIK_AD[d.ozellik] || d.ozellik)}</span>${d.isim ? `<div style="margin-top:10px;font-weight:700">${esc(d.isim)}</div>` : ''}</div>
+      <div><span class="eyebrow">${esc(d.etiket || '')}</span>${d.isim ? `<div style="margin-top:10px;font-weight:700">${esc(d.isim)}</div>` : ''}</div>
       <div style="font:700 44px/1 var(--display);color:var(--gold-400)">${d.skor || '—'}<div style="font:500 11px var(--body);color:var(--ink-3);text-align:right">${d.oy > 0 ? `${d.oy} oy` : 'henüz oy yok'}</div></div>
     </div>
     <a class="btn btn--gold" href="${PLAY_URL}" target="_blank" rel="noopener">Puanlamak için uygulamayı indir</a>
